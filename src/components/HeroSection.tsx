@@ -1,10 +1,12 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { ArrowDown, LockKeyhole, WifiOff } from "lucide-react";
+import { ArrowDown, Globe, LockKeyhole, Play, WifiOff } from "lucide-react";
 import { OnboardingPreview } from "./OnboardingPreview";
 import { useLanguage } from "../LanguageContext";
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/id543646326";
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.alketab";
+const WEB_APP_URL = "https://web.alketab.app";
 
 export const HeroSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -39,9 +41,19 @@ export const HeroSection: React.FC = () => {
             <span><LockKeyhole size={16} /> {isArabic ? "صوتك لا يغادر جهازك" : "Your voice never leaves your device"}</span>
           </div>
           <div className="hero-actions">
-            <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="app-store-link">
-              <img src={isArabic ? "/assets/AppStoreBadge-ar.png" : "/assets/AppStoreBadge-en.png"} alt={isArabic ? "حمّل تطبيق الكتاب من App Store" : "Download Al-Ketab on the App Store"} />
-            </a>
+            <div className="hero-downloads">
+              <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="app-store-link">
+                <img src={isArabic ? "/assets/AppStoreBadge-ar.png" : "/assets/AppStoreBadge-en.png"} alt={isArabic ? "حمّل تطبيق الكتاب من App Store" : "Download Al-Ketab on the App Store"} />
+              </a>
+              <a href={GOOGLE_PLAY_URL} target="_blank" rel="noreferrer" className="store-badge" aria-label={isArabic ? "حمّل تطبيق الكتاب لأندرويد من Google Play" : "Get Al-Ketab for Android on Google Play"}>
+                <Play fill="currentColor" strokeLinejoin="round" aria-hidden="true" />
+                <span><small>{isArabic ? "احصل عليه من" : "GET IT ON"}</small><b>Google Play</b></span>
+              </a>
+              <a href={WEB_APP_URL} target="_blank" rel="noreferrer" className="store-badge" aria-label={isArabic ? "جرّب تطبيق الكتاب على الويب" : "Try Al-Ketab on the web"}>
+                <Globe strokeWidth={1.6} aria-hidden="true" />
+                <span><small>{isArabic ? "جرّبه على" : "Try it on"}</small><b>{isArabic ? "الويب" : "the Web"}</b></span>
+              </a>
+            </div>
             <a href="#correction" className="hero-learn-link">{isArabic ? "اكتشف الجديد" : "Discover what’s new"} <ArrowDown size={17} /></a>
           </div>
         </motion.div>
