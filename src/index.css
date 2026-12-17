@@ -437,9 +437,38 @@ button { font: inherit; }
 .screenshot-card img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 2868; object-fit: cover; user-select: none; }
 .screenshots-hint { position: relative; z-index: 1; display: flex; width: min(1180px, calc(100% - 48px)); margin: 12px auto 0; align-items: center; gap: 8px; color: rgba(243,237,230,.3); font-size: 11px; }
 
+.kids-section { --kids-brown: #945200; --kids-green: #4f8f00; position: relative; overflow: hidden; isolation: isolate; width: min(1180px, calc(100% - 48px)); box-sizing: border-box; margin: 120px auto 0; padding: 64px clamp(32px, 5vw, 68px); display: grid; grid-template: "head stage" 1fr "downloads stage" 1fr / minmax(0, .85fr) minmax(0, 1fr); gap: 30px clamp(32px, 5vw, 64px); border-radius: 48px; color: #1b1b1b; background: #f5eee1; border-bottom: 12px solid var(--kids-brown); font-family: "Baloo Bhaijaan 2", "IBM Plex Sans Arabic", sans-serif; }
+.kids-head { grid-area: head; align-self: end; }
+.kids-name { margin: 0 0 10px; color: var(--kids-brown); font-size: 22px; font-weight: 800; line-height: 1.4; }
+.kids-head h2 { margin: 0; color: var(--kids-brown); font-size: clamp(42px, 4.9vw, 64px); font-weight: 800; line-height: 1.15; }
+.kids-head h2 em { color: var(--kids-green); font-style: normal; }
+.kids-text { max-width: 430px; margin: 18px 0 0; color: #5f554b; font-size: 20px; font-weight: 600; line-height: 1.65; }
+.kids-downloads { grid-area: downloads; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.kids-downloads .store-badge { font-family: "IBM Plex Sans Arabic", sans-serif; }
+.kids-stage { grid-area: stage; align-self: center; position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; margin-inline: auto; }
+.kids-rays { position: absolute; z-index: -1; inset: -70%; border-radius: 50%; background: repeating-conic-gradient(rgba(229,184,74,.2) 0 9deg, transparent 9deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%); mask-image: radial-gradient(circle, #000 12%, transparent 62%); animation: kids-turn 90s linear infinite; }
+.kids-sheikh { position: absolute; inset: 25%; width: 50%; height: 50%; }
+.kids-sticker { position: absolute; width: 18%; aspect-ratio: 1; margin: -9% 0 0 -9%; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; rotate: var(--tilt); -webkit-tap-highlight-color: transparent; }
+.is-stuck .kids-sticker { opacity: 1; animation: kids-stick .45s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * 70ms) backwards, kids-sway 4s ease-in-out calc(var(--i) * -.7s) infinite; }
+.kids-disc { position: relative; width: 100%; height: 100%; box-sizing: border-box; display: grid; place-items: center; border: 5px solid #fffef7; border-radius: 50%; box-shadow: 0 3px 0 rgba(107,59,0,.16), 0 10px 20px rgba(107,59,0,.16); transition: scale .2s ease; }
+.kids-disc img { width: 64%; height: 64%; }
+.kids-sticker:active .kids-disc { scale: .9; }
+.kids-sticker:focus-visible { outline: 3px solid var(--kids-green); outline-offset: 4px; border-radius: 50%; }
+.kids-disc.is-popping { animation: kids-pop .65s ease; }
+.kids-spark { position: absolute; inset: 0; width: 18px; height: 18px; margin: auto; color: #e5b84a; opacity: 0; pointer-events: none; animation: kids-spark .7s ease-out; }
+.kids-spark svg { display: block; width: 100%; height: 100%; }
+.kids-says { position: absolute; top: 65.5%; left: 50%; width: max-content; max-width: 62%; margin: 0; padding: 7px 22px 6px; translate: -50% 0; border-radius: 99px; color: #fff; background: var(--kids-green); box-shadow: 0 5px 0 #376300; font-size: 19px; font-weight: 800; line-height: 1.45; text-align: center; white-space: nowrap; pointer-events: none; }
+.kids-says span { display: block; animation: kids-say .3s ease; }
+@keyframes kids-turn { to { rotate: 360deg; } }
+@keyframes kids-stick { from { opacity: 0; scale: 1.8; } }
+@keyframes kids-sway { 50% { rotate: calc(var(--tilt) * -1); } }
+@keyframes kids-pop { 20% { transform: scale(.8); } 45% { transform: scale(1.25) rotate(-14deg); } 70% { transform: scale(1.1) rotate(10deg); } }
+@keyframes kids-spark { from { opacity: 1; transform: rotate(var(--angle)) translateY(-20px) scale(.5); } to { opacity: 0; transform: rotate(var(--angle)) translateY(-84px) scale(1.2); } }
+@keyframes kids-say { from { opacity: 0; transform: scale(.8); } }
 .video-section { padding-bottom: 150px; }
-.video-heading { margin: 0 auto 56px; text-align: center; }
+.video-heading { max-width: none; margin: 0 auto 56px; text-align: center; }
 .video-heading .section-kicker { justify-content: center; }
+.video-heading h2 em.video-title-white { color: var(--parchment); font-size: min(1.08em, 12vw); white-space: nowrap; }
 .video-player { position: relative; width: min(760px, 100%); margin: 0 auto; aspect-ratio: 85 / 72; overflow: hidden; border: 1px solid rgba(204,178,153,.16); border-radius: 26px; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.45), 0 0 80px rgba(204,178,153,.08); }
 .video-player iframe, .video-poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-poster { display: block; padding: 0; background: #000; cursor: pointer; }
@@ -547,6 +576,9 @@ button { font: inherit; }
   .quran-search-line, .surah-flow { margin-top: 45px; }
   .release-heading { position: static; }
   .faq-heading { margin-bottom: 10px; }
+  .kids-section { grid-template: "head" "stage" "downloads" / minmax(0, 1fr); gap: 34px; text-align: center; }
+  .kids-text { margin-inline: auto; }
+  .kids-downloads { align-items: center; }
   .screenshots-section { padding-block: 104px 94px; }
 }
 
@@ -575,6 +607,11 @@ button { font: inherit; }
   .memorization-card { min-height: 420px; padding: 28px; }
   .memorization-points { grid-template-columns: 1fr; }
   .privacy-section, .cta-section { padding: 110px 20px; }
+  .kids-section { width: calc(100% - 28px); margin-top: 76px; padding: 44px 16px 40px; border-radius: 34px; }
+  .kids-head h2 { font-size: 42px; }
+  .kids-text { font-size: 18px; }
+  .kids-disc { border-width: 4px; }
+  .kids-says { max-width: 78%; padding: 5px 13px 4px; font-size: 14px; }
   .video-heading { margin-bottom: 38px; }
   .video-player { border-radius: 18px; }
   .video-play { width: 66px; height: 66px; }

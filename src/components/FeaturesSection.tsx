@@ -22,6 +22,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
+import { KidsSection } from "./KidsSection";
 import { ScreenshotsSection } from "./ScreenshotsSection";
 import { VideoSection } from "./VideoSection";
 
@@ -133,6 +134,8 @@ export const FeaturesSection: React.FC = () => {
         <div><WifiOff /><strong>{isArabic ? "بلا إنترنت" : "Offline"}</strong></div>
         <div><ShieldCheck /><strong>{isArabic ? "خاص تمامًا" : "Completely private"}</strong></div>
       </section>
+
+      <KidsSection />
 
       <VideoSection />
 
