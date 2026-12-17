@@ -16,7 +16,7 @@ export const VideoSection: React.FC = () => {
     <section className="feature-section video-section" id="video">
       <div className="section-heading video-heading">
         <p className="section-kicker">{isArabic ? "شاهد الفيديو" : "Watch the video"}</p>
-        <h2>{isArabic ? <em className="video-title-white">ميزة الشيخ الافتراضي</em> : <>See Al-Ketab<br /><em>in action.</em></>}</h2>
+        <h2><em className="video-title-white">{isArabic ? "ميزة الشيخ الافتراضي" : "Virtual Sheikh Feature"}</em></h2>
       </div>
       <div className="video-player">
         {isPlaying ? (
