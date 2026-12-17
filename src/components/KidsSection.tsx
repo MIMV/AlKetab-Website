@@ -9,6 +9,9 @@ const KIDS_WEB_URL = "https://kids.alketab.app";
 // Set to true the day the Android app is live: the badge stops saying "soon".
 const IS_ANDROID_OUT = false;
 
+// The drawings are tiny, so the build puts them inside the page's code: they never wait on the network.
+const STICKER_ART = import.meta.glob<string>("../assets/kids/*.svg", { eager: true, query: "?inline", import: "default" });
+
 // The Kids app's own stickers: drawing, name, disc colour and tilt, clockwise from the top.
 const STICKERS = [
   { art: "sticker_105", ar: "الفيل الصغير", en: "The Little Elephant", disc: "#E3F6F1", tilt: 5 },
@@ -84,7 +87,7 @@ export const KidsSection: React.FC = () => {
               aria-label={isArabic ? sticker.ar : sticker.en}
             >
               <span key={isTapped ? tapped.count : "rest"} className={`kids-disc${isTapped ? " is-popping" : ""}`} style={{ backgroundColor: sticker.disc }}>
-                <img src={`/assets/kids/${sticker.art}.svg`} alt="" />
+                <img src={STICKER_ART[`../assets/kids/${sticker.art}.svg`]} alt="" />
                 {isTapped && [0, 1, 2, 3, 4, 5].map((ray) => (
                   <i key={ray} className="kids-spark" style={{ "--angle": `${ray * 60}deg` } as React.CSSProperties}><Star fill="currentColor" strokeWidth={0} /></i>
                 ))}
