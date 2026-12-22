@@ -11,6 +11,7 @@
   "dependencies": {
     "framer-motion": "^11.0.8",
     "lucide-react": "^0.533.0",
+    "posthog-js": "^1.467.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
