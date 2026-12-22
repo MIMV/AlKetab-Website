@@ -111,7 +111,11 @@
         const preferredLanguage = savedLanguage === "ar" || savedLanguage === "en"
           ? savedLanguage
           : browserLanguage.startsWith("ar") ? "ar" : "en";
-        window.location.replace(`/${preferredLanguage}/${window.location.hash}`);
+        // Hand the visitor's source to the language page: where they came from, and any campaign tags in the address.
+        try {
+          window.sessionStorage.setItem("alketab-entry-referrer", document.referrer);
+        } catch {}
+        window.location.replace(`/${preferredLanguage}/${window.location.search}${window.location.hash}`);
       })();
     </script>
   </body>
